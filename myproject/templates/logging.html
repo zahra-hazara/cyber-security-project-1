@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flaw 5: Security Misconfiguration</title>
+</head>
+<body>
+    <h1>Login (Sensitive Data Exposure)</h1>
+    <p>When you submit this, check your server terminal/console. You will see the password printed in plain text.</p>
+    
+    <form method="POST">
+        {% csrf_token %} <label>Username:</label>
+        <input type="text" name="username">
+        <br><br>
+        
+        <label>Password:</label>
+        <input type="password" name="password">
+        <br><br>
+        
+        <button type="submit">Login</button>
+    </form>
+
+    <a href="/">Back to Home</a>
+</body>
+</html>

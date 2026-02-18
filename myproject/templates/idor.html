@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flaw 3: IDOR</title>
+</head>
+<body>
+    <h1>User Profile (IDOR)</h1>
+    <p>Current User ID in URL: <strong>{{ target_user.id }}</strong></p>
+    
+    <hr>
+    
+    <h3>Private Data:</h3>
+    <ul>
+        <li><strong>Username:</strong> {{ target_user.username }}</li>
+        <li><strong>Email:</strong> {{ target_user.email }}</li>
+        <li><strong>Date Joined:</strong> {{ target_user.date_joined }}</li>
+    </ul>
+
+    <hr>
+    <p><em>Try changing the ID in the URL (e.g., /idor/1 vs /idor/2) to see other users' data!</em></p>
+    
+    <a href="/">Back to Home</a>
+</body>
+</html>

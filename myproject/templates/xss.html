@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flaw 2: XSS</title>
+</head>
+<body>
+    <h1>Message Board (XSS)</h1>
+    
+    <form method="GET">
+        <label>Enter Message:</label>
+        <input type="text" name="message" placeholder="Try: <script>alert('XSS')</script>">
+        <button type="submit">Post</button>
+    </form>
+
+    <hr>
+
+    <h2>Recent Message:</h2>
+    <p>You said: {{ message }}</p>
+
+    <br>
+    <a href="/">Back to Home</a>
+</body>
+</html>

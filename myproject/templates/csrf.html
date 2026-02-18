@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flaw 4: CSRF</title>
+</head>
+<body>
+    <h1>Change Email (CSRF Vulnerability)</h1>
+
+<form method="POST" action="/csrf/">
+    {% csrf_token %}  <label>New Email:</label>
+    <input type="email" name="email">
+    <button type="submit">Update Email</button>
+</form>
+
+    {% if new_email %}
+        <p style="color: green;">Success! Email changed to: {{ new_email }}</p>
+    {% endif %}
+
+    <a href="/">Back to Home</a>
+</body>
+</html>

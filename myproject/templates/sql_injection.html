@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flaw 1: SQL Injection</title>
+</head>
+<body>
+    <h1>User Search (SQL Injection)</h1>
+    
+    <form method="GET">
+        <label>Search User:</label>
+        <input type="text" name="q" placeholder="Try: ' OR '1'='1">
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    {% if users %}
+        <h2>Results:</h2>
+        <ul>
+            {% for user in users %}
+                <li>{{ user }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No users found.</p>
+    {% endif %}
+    
+    <br>
+    <a href="/">Back to Home</a>
+</body>
+</html>
